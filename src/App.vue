@@ -1,5 +1,8 @@
 <template>
-  <div class="bg-[#0A192F] text-slate-400 font-mono text-lg min-h-screen relative selection:bg-teal-400/30 selection:text-teal-200">
+  <div
+    class="bg-[#0A192F] text-slate-400 font-mono text-lg min-h-screen relative selection:bg-teal-400/30 selection:text-teal-200"
+    :class="{ 'ethical-shell': route.name === 'EthicalHacking' }"
+  >
     <FixedLeftSocials />
 
     <div class="max-w-5xl bg-[#4E4E4E]/10 mx-auto px-4 md:px-8">
@@ -78,6 +81,20 @@ onUnmounted(() => {
 </script>
 
 <style>
+    .ethical-shell {
+      background: #0b1220 !important;
+      color: #f1f5f9;
+    }
+
+    .ethical-shell > .max-w-5xl {
+      background: #0b1220 !important;
+    }
+
+    .ethical-shell ::selection {
+      background: #00d9ff;
+      color: #0b1220;
+    }
+
     html, body {
       scrollbar-color: teal #222;
       scrollbar-width: normal;

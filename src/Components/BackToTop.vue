@@ -1,9 +1,12 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 
 const liquidContainer = ref(null)
 const backToTopBtn   = ref(null)
 const backToTopWrapper = ref(null)
+const route = useRoute()
+const isEthicalMode = computed(() => route.name === 'EthicalHacking')
 
 
 
@@ -96,10 +99,15 @@ onBeforeUnmount(() => {
   >
     <button
       ref="backToTopBtn"
-      class="relative w-14 h-14 md:w-16 md:h-16 bg-[#0A192F] rounded-full flex items-center justify-center overflow-hidden shadow-2xl ring-1 ring-white/10 hover:scale-105 active:scale-95 transition-transform group focus:outline-none cursor-pointer"
+      class="relative w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center overflow-hidden shadow-2xl ring-1 hover:scale-105 active:scale-95 transition-transform group focus:outline-none cursor-pointer"
+      :class="isEthicalMode ? 'bg-[#0B1220] ring-[#263B53]' : 'bg-[#0A192F] ring-white/10'"
       @click="scrollToTop"
     >
-      <p style="display:inline-block; transform: rotate(-90deg);" class="z-50 text-xl font-bold text-teal-700">~~></p>
+      <p
+        style="display:inline-block; transform: rotate(-90deg);"
+        class="z-50 text-xl font-bold"
+        :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-700'"
+      >~~></p>
 
       <div
         ref="liquidContainer"
@@ -108,7 +116,8 @@ onBeforeUnmount(() => {
       >
         <svg
           viewBox="0 0 200 24"
-          class="w-[200%] h-6 absolute top-0 left-0 text-teal-200"
+          class="w-[200%] h-6 absolute top-0 left-0"
+          :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-200'"
           preserveAspectRatio="none"
         >
           <path
@@ -140,7 +149,10 @@ onBeforeUnmount(() => {
           </path>
         </svg>
 
-        <div class="absolute left-0 w-full h-full bg-teal-200 top-6"></div>
+        <div
+          class="absolute left-0 w-full h-full top-6"
+          :class="isEthicalMode ? 'bg-[#00D9FF]' : 'bg-teal-200'"
+        ></div>
       </div>
     </button>
   </div>

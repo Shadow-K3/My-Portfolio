@@ -78,7 +78,7 @@
             class="absolute bottom-8 left-[1.5rem] md:left-8 border border-slate-700 bg-[#0B1120] p-1 pl-4 pr-6 flex items-center gap-3 text-xs text-slate-400 z-30 shadow-xl shadow-black/50 rounded">
             <div class="w-3 h-3 bg-teal-400 animate-pulse"></div>
             {{ m.hero_currentProject() }}
-            <span class="font-mono font-bold text-indigo-400">SafeWatch360</span>
+            <span class="font-mono font-bold text-indigo-400">EcubeP Violin</span>
           </div>
         </div>
       </div>

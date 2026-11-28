@@ -3,6 +3,7 @@
   <!-- HEADER (re‑renders on locale change) -->
   <!-- ========================= -->
   <header
+    :class="{ 'ethical-header': isEthicalMode }"
     class="sticky top-0 left-0 z-[200] w-full max-w-full overflow-x-hidden border-b border-white/5 bg-[#081120]/90 backdrop-blur-xl font-mono"
   >
     <div
@@ -13,47 +14,63 @@
       <!-- ========================= -->
       <router-link
         to="/"
-        aria-label="Homepage"
+        :aria-label="isEthicalMode ? 'NetRanger' : 'Tchoumi Berol'"
         class="group z-[130] flex shrink-0 items-center gap-2 outline-none"
       >
         <Box
-          class="w-4 h-4 text-teal-400 logo-icon"
-          :class="{ 'spin-down': spinDirection === 'down', 'spin-up': spinDirection === 'up' }"
+          class="logo-icon w-4 h-4"
+          :class="[
+            isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400',
+            { 'spin-down': spinDirection === 'down', 'spin-up': spinDirection === 'up' }
+          ]"
         />
 
-        <div
-          class="flex items-center text-[14px] font-bold tracking-tight text-teal-400 sm:text-[15px]"
-        >
-          <div class="structure-logo">
-            <span class="initial">T</span>
-
-            <div
-              class="reveal-wrapper"
-              :class="{ 'is-active': isRevealed }"
-            >
-              <span class="reveal-content">choumi</span>
-            </div>
-          </div>
-
-          <span class="w-1"></span>
-
-          <div class="structure-logo">
-            <span class="initial">B</span>
-
-            <div
-              class="reveal-wrapper delay-berol"
-              :class="{ 'is-active': isRevealed }"
-            >
-              <span class="reveal-content">erol</span>
-            </div>
-          </div>
-        </div>
+        <Transition name="brand-name" mode="out-in">
+          <span
+            :key="isEthicalMode ? 'netranger' : 'tchoumi-berol'"
+            class="inline-flex w-[90px] items-center whitespace-nowrap text-[11px] font-bold tracking-tight sm:w-[124px] sm:text-[14px]"
+            :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400'"
+          >
+            {{ isEthicalMode ? 'NetRanger' : 'Tchoumi Berol' }}
+          </span>
+        </Transition>
       </router-link>
+
+      <nav
+        aria-label="Portfolio section"
+        class="flex shrink-0 items-center gap-0.5 rounded-full border border-slate-700/80 bg-slate-900/70 p-0.5 text-[10px] font-bold sm:text-[11px]"
+      >
+        <router-link
+          to="/"
+          :aria-current="!isEthicalMode ? 'page' : undefined"
+          class="mode-link whitespace-nowrap rounded-full px-2 py-1.5 transition-colors lg:px-3"
+          :class="
+            !isEthicalMode
+              ? 'is-active'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          <span class="lg:hidden">Dev Fullstack</span>
+          <span class="hidden lg:inline">Développeur Fullstack</span>
+        </router-link>
+        <router-link
+          to="/ethical-hacking"
+          :aria-current="isEthicalMode ? 'page' : undefined"
+          class="mode-link whitespace-nowrap rounded-full px-2 py-1.5 transition-colors lg:px-3"
+          :class="
+            isEthicalMode
+              ? 'is-active'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          Ethical Hacker
+        </router-link>
+      </nav>
 
       <!-- ========================= -->
       <!-- DESKTOP NAV -->
       <!-- ========================= -->
-      <nav class="hidden items-center gap-6 text-[13px] md:flex">
+      <nav v-if="!isEthicalMode" class="hidden items-center gap-6 text-[13px] md:flex">
         <router-link
           v-for="item in navItems"
           :key="item.id"
@@ -84,6 +101,36 @@
         </div>
       </nav>
 
+      <div v-else class="hidden min-w-0 items-center gap-1 lg:flex">
+        <button
+          v-for="item in ethicalNavItems"
+          :key="item.id"
+          type="button"
+          class="ethical-nav-link px-1.5 text-[9px]"
+          :class="{ 'is-active': activeSection === item.id }"
+          :aria-current="activeSection === item.id ? 'location' : undefined"
+          @click="scrollToSection(item.id)"
+        >
+          {{ item.label }}
+        </button>
+        <div class="flex gap-2 pl-3 ml-1 border-l border-white/10">
+          <button
+            v-for="lang in languages"
+            :key="lang"
+            @click="selectLang(lang)"
+            type="button"
+            class="lang-btn text-[11px] font-bold"
+            :class="
+              selectedLang === lang
+                ? (isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400')
+                : 'text-slate-500 hover:text-white'
+            "
+          >
+            {{ lang }}
+          </button>
+        </div>
+      </div>
+
       <!-- ========================= -->
       <!-- MOBILE BUTTON -->
       <!-- ========================= -->
@@ -91,13 +138,14 @@
         @click="toggleMenu"
         type="button"
         aria-label="Toggle Menu"
-        class="z-[130] p-1 text-slate-300 md:hidden shrink-0"
+        class="z-[130] shrink-0 p-1 text-slate-300 md:hidden"
+        :class="isEthicalMode && isMenuOpen ? 'text-[#00D9FF]' : ''"
       >
         <div class="relative flex flex-col justify-between w-5 h-3">
           <span
             class="burger-line"
             :class="{
-              'translate-y-[5px] rotate-45 bg-teal-400': isMenuOpen
+              'translate-y-[5px] rotate-45': isMenuOpen
             }"
           />
 
@@ -111,12 +159,13 @@
           <span
             class="burger-line"
             :class="{
-              '-translate-y-[5px] -rotate-45 bg-teal-400': isMenuOpen
+              '-translate-y-[5px] -rotate-45': isMenuOpen
             }"
           />
         </div>
       </button>
     </div>
+
   </header>
 
   <!-- ========================= -->
@@ -131,24 +180,33 @@
       <div
         class="flex flex-col items-center justify-center flex-1 gap-2 py-6"
       >
-        <router-link
-          v-for="(item, index) in navItems"
-          :key="item.id"
-          :to="item.path"
-          exact-active-class="text-teal-400 border-teal-400/20 scale-[1.02]"
-          class="mobile-card flex h-[74px] w-full max-w-[300px] flex-col items-center justify-center gap-1 border border-white/5 bg-white/[0.02] text-[14px] font-bold tracking-tight text-slate-200"
-          :style="{
-            transitionDelay: `${index * 70}ms`
-          }"
-        >
-          <span
-            class="text-[10px] font-normal text-teal-400/60"
+        <template v-if="isEthicalMode">
+          <button
+            v-for="(item, index) in ethicalNavItems"
+            :key="item.id"
+            type="button"
+            class="mobile-card flex h-[54px] w-full max-w-[300px] flex-col items-center justify-center gap-1 border border-white/5 bg-white/[0.02] text-[14px] font-bold tracking-tight"
+            :class="activeSection === item.id ? 'text-[#00D9FF]' : 'text-slate-200'"
+            :style="{ transitionDelay: `${index * 50}ms` }"
+            @click="scrollToSection(item.id); closeMenu()"
           >
-            0{{ index + 1 }}.
-          </span>
-
-          {{ getNavTranslation(item.id).toUpperCase() }}
-        </router-link>
+            <span class="text-[10px] font-normal text-[#00D9FF]/60">0{{ index + 1 }}.</span>
+            {{ item.label }}
+          </button>
+        </template>
+        <template v-else>
+          <router-link
+            v-for="(item, index) in navItems"
+            :key="item.id"
+            :to="item.path"
+            exact-active-class="text-teal-400 border-teal-400/20 scale-[1.02]"
+            class="mobile-card flex h-[74px] w-full max-w-[300px] flex-col items-center justify-center gap-1 border border-white/5 bg-white/[0.02] text-[14px] font-bold tracking-tight text-slate-200"
+            :style="{ transitionDelay: `${index * 70}ms` }"
+          >
+            <span class="text-[10px] font-normal text-teal-400/60">0{{ index + 1 }}.</span>
+            {{ getNavTranslation(item.id).toUpperCase() }}
+          </router-link>
+        </template>
       </div>
 
       <!-- LANG -->
@@ -163,7 +221,7 @@
           class="lang-mobile-btn flex h-[36px] min-w-[70px] items-center justify-center rounded-full border text-[11px] font-bold"
           :class="
             selectedLang === lang
-              ? 'border-teal-400 bg-teal-400/10 text-teal-400'
+              ? (isEthicalMode ? 'border-[#00D9FF] bg-[#00D9FF]/10 text-[#00D9FF]' : 'border-teal-400 bg-teal-400/10 text-teal-400')
               : 'border-white/10 text-slate-500 hover:text-white'
           "
         >
@@ -175,21 +233,43 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Box } from 'lucide-vue-next'
 import * as m from '@/paraglide/messages'
 import { currentLocale, switchLocale } from '@/composables/useLocale'
 
 const route = useRoute()
+const isEthicalMode = ref(route.path === '/ethical-hacking')
 
 // =========================
 // STATES
 // =========================
 const isMenuOpen = ref(false)
-const isRevealed = ref(false)
 const selectedLang = ref(currentLocale.value.toUpperCase())
 const languages = ['EN', 'FR']
+const activeSection = ref('home')
+const ethicalNavItems = computed(() => {
+  const labels = currentLocale.value.toLowerCase().startsWith('fr')
+    ? ['Accueil', 'Approche', 'Outils', 'Recherches', 'CTF', 'Parcours', 'Contact']
+    : ['Home', 'Mindset', 'Arsenal', 'Operations', 'Arena', 'Journey', 'Contact']
+  return ['home', 'mindset', 'arsenal', 'operations', 'arena', 'journey', 'contact']
+    .map((id, index) => ({ id, label: labels[index] }))
+})
+
+const scrollToSection = (id) => {
+  const section = document.getElementById(id)
+  if (!section) return
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+  window.history.replaceState(null, '', `#${id}`)
+  activeSection.value = id
+}
+
+const handleEthicalSectionChange = (event) => {
+  activeSection.value = event.detail.id
+}
 
 // =========================
 // SCROLL DIRECTION FOR LOGO SPIN
@@ -294,7 +374,9 @@ const navItems = [
 // =========================
 watch(
   () => route.path,
-  () => {
+  (path) => {
+    isEthicalMode.value = path === '/ethical-hacking'
+    if (isEthicalMode.value) activeSection.value = 'home'
     closeMenu()
   }
 )
@@ -303,9 +385,7 @@ watch(
 // LIFECYCLE
 // =========================
 onMounted(() => {
-  setTimeout(() => {
-    isRevealed.value = true
-  }, 200)
+  window.addEventListener('netranger-section-change', handleEthicalSectionChange)
 
   // initial scroll position
   lastScrollY = window.scrollY
@@ -313,6 +393,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('netranger-section-change', handleEthicalSectionChange)
   window.removeEventListener('scroll', throttledScroll)
   if (scrollTimer) clearTimeout(scrollTimer)
   unlockBodyScroll()
@@ -329,17 +410,47 @@ body {
   overflow-x: hidden;
 }
 
-/* ========================= */
-/* LOGO */
-/* ========================= */
-.structure-logo {
-  display: inline-flex;
-  align-items: center;
-  overflow: hidden;
+.ethical-header {
+  border-color: rgb(38 59 83 / 78%);
+  background-color: rgb(11 18 32 / 96%);
 }
 
-.initial {
+.mode-link.is-active {
+  background: rgb(45 212 191 / 15%);
+  color: #5eead4;
+}
+
+.ethical-header .mode-link.is-active {
+  background: rgb(0 217 255 / 12%);
+  color: #00d9ff;
+}
+
+.ethical-header .ethical-subnav {
+  border-color: rgb(38 59 83 / 78%);
+}
+
+.ethical-nav-link {
   flex-shrink: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.45rem 0.55rem;
+  color: #9baec4;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ethical-nav-link:hover,
+.ethical-nav-link.is-active {
+  border-color: #00d9ff;
+  color: #00d9ff;
+}
+
+.ethical-subnav {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ethical-subnav::-webkit-scrollbar {
+  display: none;
 }
 
 .logo-icon {
@@ -371,43 +482,21 @@ body {
   100% { transform: rotate(-360deg); }
 }
 
-.reveal-wrapper {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
+.brand-name-enter-active,
+.brand-name-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.brand-name-enter-from {
+  opacity: 0;
+  transform: translateX(5px);
+}
+
+.brand-name-leave-to {
   opacity: 0;
   transform: translateX(-5px);
-
-  transition:
-    max-width 1s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.7s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-wrapper.is-active {
-  max-width: 90px;
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.delay-berol {
-  transition-delay: 0.18s;
-}
-
-.reveal-content {
-  display: inline-block;
-  animation: logoGlow 3s ease-in-out infinite;
-}
-
-@keyframes logoGlow {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.85;
-  }
 }
 
 /* ========================= */
@@ -491,12 +580,10 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ========================= */
-/* RESPONSIVE FIXES */
-/* ========================= */
-@media (max-width: 360px) {
-  .reveal-wrapper.is-active {
-    max-width: 68px;
+@media (prefers-reduced-motion: reduce) {
+  .brand-name-enter-active,
+  .brand-name-leave-active {
+    transition-duration: 0.01ms;
   }
 }
 </style>

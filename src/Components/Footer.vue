@@ -8,10 +8,10 @@
           <div class="space-y-4">
             <div class="flex items-center gap-3">
               <div>
-                <i data-lucide="box" stroke-width="2" class="w-4 h-4 text-teal-400"></i>
+                <i data-lucide="box" stroke-width="2" class="w-4 h-4" :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400'"></i>
               </div>
               <span class="font-mono text-xl font-bold tracking-tighter text-white uppercase">
-                Berol<span class="text-teal-400">_</span>
+                {{ isEthicalMode ? 'NetRanger' : 'Berol' }}<span :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400'">_</span>
               </span>
             </div>
 
@@ -19,10 +19,11 @@
               class="flex items-center gap-3 text-[10px] font-mono tracking-[0.2em] text-slate-500 uppercase bg-slate-900/50 w-fit px-3 py-1.5 rounded-full border border-white/5">
               <span class="relative flex w-2 h-2">
                 <span
-                  class="absolute inline-flex w-full h-full bg-teal-400 rounded-full opacity-75 animate-ping"></span>
-                <span class="relative inline-flex w-2 h-2 bg-teal-500 rounded-full"></span>
+                  class="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping"
+                  :class="isEthicalMode ? 'bg-[#00D9FF]' : 'bg-teal-400'"></span>
+                <span class="relative inline-flex w-2 h-2 rounded-full" :class="isEthicalMode ? 'bg-[#00D9FF]' : 'bg-teal-500'"></span>
               </span>
-              {{ m.footer_status() }}: <span class="text-teal-400">{{ m.footer_online() }}</span>
+              {{ m.footer_status() }}: <span :class="isEthicalMode ? 'text-[#00D9FF]' : 'text-teal-400'">{{ m.footer_online() }}</span>
             </div>
           </div>
 
@@ -36,7 +37,8 @@
           <div class="space-y-2 md:text-right">
             <span class="text-[10px] font-mono text-slate-600 uppercase tracking-widest">{{ m.footer_reachOut() }}</span>
             <a href="mailto:tchoumiberol816@gmail.com"
-              class="block text-lg text-white transition-colors hover:text-teal-400">
+              class="block text-lg text-white transition-colors"
+              :class="isEthicalMode ? 'hover:text-[#00D9FF]' : 'hover:text-teal-400'">
               tchoumiberol816@gmail.com
             </a>
           </div>
@@ -65,6 +67,8 @@
 
 <script setup>
 import { onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
 import * as m from '@/paraglide/messages'
 import { currentLocale } from '@/composables/useLocale'
 import { createIcons, ArrowRight, Box, Github, Figma, Linkedin, Mail, MessageSquare, ShieldCheck } from 'lucide'
@@ -74,6 +78,9 @@ const footerSocials = [
   { name: 'Figma', icon: 'figma', link: 'https://www.figma.com' },
   { name: 'LinkedIn', icon: 'linkedin', link: 'https://www.linkedin.com/feed/' }
 ];
+
+const route = useRoute()
+const isEthicalMode = computed(() => route.name === 'EthicalHacking')
 
 const refreshIcons = () => {
   setTimeout(() => {
