@@ -137,7 +137,7 @@ export const journeyEntries = [
     id: 'training',
     period: 'Professional training',
     title: 'Cybersecurity & Ethical Hacking',
-    organization: 'GetSmarter Group Professional Institute',
+    organization: 'GetSmarter Professional Institute of Technology',
     status: 'Training',
   },
 ]
