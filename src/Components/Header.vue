@@ -43,34 +43,38 @@
         <router-link
           to="/"
           :aria-current="!isEthicalMode ? 'page' : undefined"
-          class="mode-link whitespace-nowrap rounded-full px-2 py-1.5 transition-colors lg:px-3"
+          aria-label="Developer mode"
+          class="mode-link whitespace-nowrap rounded-full px-1.5 py-1.5 transition-colors sm:px-2 lg:px-3"
           :class="
             !isEthicalMode
               ? 'is-active'
               : 'text-slate-400 hover:text-white'
           "
         >
-          <span class="lg:hidden">Dev Fullstack</span>
+          <span class="sm:hidden">Dev</span>
+          <span class="hidden sm:inline lg:hidden">Dev Fullstack</span>
           <span class="hidden lg:inline">Développeur Fullstack</span>
         </router-link>
         <router-link
           to="/ethical-hacking"
           :aria-current="isEthicalMode ? 'page' : undefined"
-          class="mode-link whitespace-nowrap rounded-full px-2 py-1.5 transition-colors lg:px-3"
+          aria-label="Ethical Hacker mode"
+          class="mode-link whitespace-nowrap rounded-full px-1.5 py-1.5 transition-colors sm:px-2 lg:px-3"
           :class="
             isEthicalMode
               ? 'is-active'
               : 'text-slate-400 hover:text-white'
           "
         >
-          Ethical Hacker
+          <span class="sm:hidden">Cyber</span>
+          <span class="hidden sm:inline">Ethical Hacker</span>
         </router-link>
       </nav>
 
       <!-- ========================= -->
       <!-- DESKTOP NAV -->
       <!-- ========================= -->
-      <nav v-if="!isEthicalMode" class="hidden items-center gap-6 text-[13px] md:flex">
+      <nav v-if="!isEthicalMode" class="hidden items-center gap-6 text-[13px] lg:flex">
         <router-link
           v-for="item in navItems"
           :key="item.id"
@@ -137,8 +141,10 @@
       <button
         @click="toggleMenu"
         type="button"
-        aria-label="Toggle Menu"
-        class="z-[130] shrink-0 p-1 text-slate-300 md:hidden"
+        :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
+        :aria-expanded="isMenuOpen"
+        :aria-controls="isMenuOpen ? 'mobile-navigation' : undefined"
+        class="z-[130] shrink-0 p-2 text-slate-300 lg:hidden"
         :class="isEthicalMode && isMenuOpen ? 'text-[#00D9FF]' : ''"
       >
         <div class="relative flex flex-col justify-between w-5 h-3">
@@ -174,7 +180,8 @@
   <Transition name="mobile-menu">
     <div
       v-if="isMenuOpen"
-      class="fixed top-[68px] left-0 right-0 bottom-0 z-[190] flex flex-col overflow-y-auto bg-[#081120]/90 backdrop-blur-xl md:hidden"
+      id="mobile-navigation"
+      class="fixed top-[68px] left-0 right-0 bottom-0 z-[190] flex flex-col overflow-y-auto bg-[#081120]/90 backdrop-blur-xl lg:hidden"
     >
       <!-- CENTER -->
       <div
