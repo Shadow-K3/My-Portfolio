@@ -41,6 +41,16 @@
               :class="isEthicalMode ? 'hover:text-[#00D9FF]' : 'hover:text-teal-400'">
               tchoumiberol816@gmail.com
             </a>
+            <a href="tel:+237652423743"
+              class="block text-lg text-white transition-colors"
+              :class="isEthicalMode ? 'hover:text-[#00D9FF]' : 'hover:text-teal-400'">
+              +237 652-42-37-43
+            </a>
+            <a href="tel:+237641915657"
+              class="block text-lg text-white transition-colors"
+              :class="isEthicalMode ? 'hover:text-[#00D9FF]' : 'hover:text-teal-400'">
+              +237 641-91-56-57
+            </a>
           </div>
 
           <div class="flex gap-6 pt-2">

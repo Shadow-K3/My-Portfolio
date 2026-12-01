@@ -103,9 +103,15 @@ const submitForm = () => {
       statusMessage.value = "SUCCESS: Message transmitted securely.";
       form.value = { name: '', email: '', message: '' };
     })
-    .catch((error) => {
+    .catch((error: unknown) => {
       console.error('EmailJS Error:', error);
-      statusMessage.value = "ERROR: Connection failed. Please try again.";
+      const errorMessage =
+        typeof error === 'object' && error !== null && 'text' in error && typeof error.text === 'string'
+          ? error.text
+          : error instanceof Error
+            ? error.message
+            : 'Unknown EmailJS error.';
+      statusMessage.value = `ERROR: ${errorMessage}`;
     })
     .finally(() => {
       isSending.value = false;

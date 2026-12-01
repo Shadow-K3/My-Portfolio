@@ -13,7 +13,7 @@ export default defineConfig({
     vue(),
     tailwindcss(),
   ],
-  base: './',
+  base: '/',
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
