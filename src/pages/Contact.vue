@@ -87,15 +87,15 @@ const submitForm = () => {
   statusMessage.value = "";
 
   // Configuration EmailJS
-  const SERVICE_ID = 'service_s2sz5aw'; // Ton ID de service
-  const TEMPLATE_ID = 'template_jccq3gs'; // À copier depuis ton dashboard EmailJS
-  const PUBLIC_KEY = 'dCVNDZtYm1YV9Teb6';   // À copier depuis Account > Public Key
+  const SERVICE_ID = 'service_s2sz5aw'; 
+  const TEMPLATE_ID = 'template_jccq3gs'; 
+  const PUBLIC_KEY = 'dCVNDZtYm1YV9Teb6';   
 
   const templateParams = {
     from_name: form.value.name,
     from_email: form.value.email,
     message: form.value.message,
-    to_name: 'Berol', // Ton nom
+    to_name: 'Berol', 
   };
 
   emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)

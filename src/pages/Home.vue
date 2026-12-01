@@ -445,7 +445,7 @@
                   <span class="text-[10px] font-mono text-slate-600 uppercase tracking-widest">{{
                     m.contact_whatsappLabel() }}</span>
                   <span class="transition-colors text-slate-400 group-hover/link:text-white">+237 652 423 743<br>+237
-                    654 972 496</span>
+                    641 915 657</span>
                 </div>
               </a>
               <a href="mailto:tchoumiberol816@gmail.com" class="flex items-start gap-4 transition-all group/link">
